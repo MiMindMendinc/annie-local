@@ -23,13 +23,15 @@ v0.4.0 candidate (unreleased). Not a clinical product.
 
 ## Meet your Today workspace
 
-Annie’s visual identity pairs original emerald-glass artwork with vivid green accents, larger typography, and distinct surfaces for planning, conversation, and memory. The artwork ships inside the app, so the interface needs no image CDN.
+![Annie Local on desktop with an installed model selected](docs/assets/pr19-ready-2026-09-07.jpg)
 
-![Today workspace in repair mode, with Ollama unavailable](docs/assets/repair-workspace.jpg)
+*Desktop preview with an installed model selected. Chat generation in this browser session failed. [Browser QA record](docs/evidence/browser-qa-2026-09-07.json).*
 
-Today workspace in repair mode. The screenshot shows the unavailable-model state. Real-model API checks are recorded in the [readiness report](docs/RELEASE_READINESS.md); ready-state browser acceptance on the physical target device is still required. See [showcase images and their evidence limits](docs/assets/README.md) for the existing desktop captures.
+In a separate local run, Annie streamed this advice through its chat API using Ollama and `llama3.2`:
 
-*Actual running page with synthetic test notes and Ollama stopped. Memory and goal controls remain usable; planning becomes available when the configured model is ready.*
+> To organize a desk, start by clearing everything off and sorting items into categories, such as work materials, personal items, and supplies.
+
+[Read the full reply and timing record](docs/evidence/live-streaming-llama32-2026-09-07.json).
 
 1. **Make it yours.** Add a profile note: what to call you, what you are working on, and how you like to be helped.
 2. **Pick a next move.** Add a goal directly to the board. Complete it or reopen it with one click.
@@ -95,6 +97,12 @@ See [docs/RUNBOOK.md](docs/RUNBOOK.md) for migrations, auth, and troubleshooting
 annie doctor    # probes Ollama, models, voice bridge, data paths
 annie setup     # guided install if something is missing
 ```
+
+### When the model is unavailable
+
+![Today workspace with Ollama stopped](docs/assets/repair-workspace.jpg)
+
+Choose **Connect model** to open Settings. You can still save notes and update goals while Ollama is stopped. [Model setup and repair checks](docs/DEVICE_QA.md).
 
 ## Features
 
